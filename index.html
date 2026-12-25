@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kalyan Master Online - Matka</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #071026;
+            --card: #0f1724;
+            --accent: #fff;
+            --glass: rgba(255, 255, 255, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial
+        }
+
+        /* money rain */
+
+        .money-rain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+        .bill {
+            position: absolute;
+            top: -10vh;
+            left: 50%;
+            font-size: 26px;
+            opacity: 0.95;
+            transform-origin: center;
+            animation: fall linear infinite;
+            text-shadow: 0 6px 12px rgba(0, 0, 0, 0.6);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0);
+                opacity: 1
+            }
+            100% {
+                transform: translateY(110vh) rotate(540deg);
+                opacity: 0.9
+            }
+        }
+
+        /* main stage */
+
+        .stage {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem
+        }
+
+        .card {
+            width: 1180px;
+            max-width: 96%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 20px 50px rgba(2, 6, 23, 0.65);
+            backdrop-filter: blur(6px);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.03)
+        }
+
+        /* temple */
+
+        .temple {
+            width: 44%;
+            float: left;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .svg-box {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fff, #fff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 18px 40px rgba(39, 140, 162, 0.599);
+            transform: translateZ(40px) rotateX(6deg)
+        }
+
+        .content {
+            width: 56%;
+            float: right;
+            padding: 10px
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: 800;
+            margin: 0 0 10px
+        }
+
+        .subtitle {
+            color: #858585;
+            margin-bottom: 14px
+        }
+
+        /* -------------------------
+        3D BUTTONS + NEW LINE
+        --------------------------*/
+
+        .download-line {
+            width: 100%;
+            text-align: center;
+            margin: 16px 0 22px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 22px;
+            border-radius: 14px;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            transition: transform .18s ease, box-shadow .18s ease;
+            transform-style: preserve-3d;
+            position: relative;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+        }
+
+        .btn:active {
+            transform: translateY(5px) scale(0.96);
+        }
+
+        .btn-download {
+            background: linear-gradient(180deg, #25D366, #128C7E);
+            color: white;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            0% {
+                box-shadow: 0 12px 25px rgba(37, 211, 102, 0.4);
+            }
+            100% {
+                box-shadow: 0 12px 40px rgba(37, 211, 102, 0.75);
+            }
+        }
+
+        .btn::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), transparent);
+            transform: translateZ(22px);
+            pointer-events: none
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        /* whatsapp + contact */
+
+        .btn-whatsapp {
+            background: linear-gradient(180deg, #25D366, #128C7E);
+            color: white
+        }
+
+        .btn-contact {
+            background: linear-gradient(180deg, #25D366, #128C7E);
+            color: white
+        }
+
+        /* meta boxes */
+
+        .meta {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px
+        }
+
+        .meta .box {
+            flex: 1;
+            background: var(--glass);
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600
+        }
+
+        .note {
+            margin-top: 22px;
+            color: #94a3b8;
+            font-size: 13px;
+            clear: both
+        }
+
+        /* responsive */
+
+        @media(max-width:820px) {
+            .temple,
+            .content {
+                width: 100%;
+                float: none;
+                text-align: center
+            }
+            .btn-row {
+                justify-content: center
+            }
+        }
+
+        /* GAME RATE SECTION */
+
+        .game-rate-section {
+            margin: 40px auto;
+            max-width: 1180px;
+            text-align: center;
+        }
+
+        .game-rate-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #1f7a4f;
+            margin-bottom: 6px;
+        }
+
+        .game-rate-sub {
+            font-size: 15px;
+            color: #444;
+            margin-bottom: 26px;
+        }
+
+        .game-rate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .rate-card {
+            background: #e9f5ec;
+            border-radius: 14px;
+            padding: 14px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .rate-card h4 {
+            margin: 0;
+            background: #4f8a6a;
+            color: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .rate-value {
+            margin-top: 10px;
+            background: #e4f3ea;
+            border: 2px solid #222;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        /* AVAILABLE GAMES SECTION */
+
+        .games-section {
+            max-width: 1180px;
+            margin: 60px auto;
+            padding: 0 10px;
+        }
+
+        .games-title {
+            text-align: center;
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 22px;
+        }
+
+        .game-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .game-card h4 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .game-number {
+            font-size: 20px;
+            font-weight: 700;
+            color: #666;
+            margin: 6px 0;
+        }
+
+        .game-status {
+            color: red;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .game-actions {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .game-actions button {
+            flex: 1;
+            border: 2px solid #111;
+            background: #fff;
+            border-radius: 30px;
+            padding: 6px 0;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .game-time {
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+        }
+
+        .play-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff3b3b;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 18px;
+            box-shadow: 0 0 0 6px rgba(255, 59, 59, 0.2);
+        }
+
+        .game-status {
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: 600;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .game-status.open {
+            color: #155724;
+            background-color: #d4edda;
+            /* green */
+        }
+
+        .game-status.close {
+            color: #721c24;
+            background-color: #f8d7da;
+            /* red */
+        }
+
+        .play-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .play-btn.open {
+            background-color: #28a745;
+            /* green */
+        }
+
+        .play-btn.close {
+            background-color: #dc3545;
+            /* red */
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .game-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chart-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 14px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            /* remove underline */
+            border: none;
+            min-width: 110px;
+        }
+
+        .chart-btn.open {
+            background-color: #28a745;
+            /* green */
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .chart-btn.close {
+            background-color: #dc3545;
+            /* red */
+            color: #fff;
+            cursor: not-allowed;
+            opacity: 0.6;
+            pointer-events: none;
+            /* disable click */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="money-rain" aria-hidden="true"></div>
+
+    <main class="stage">
+        <section class=" ">
+
+            <div class="temple">
+                <div>
+                    <div class="svg-box">
+                        <img src="https://kalyanmaster.cc/apk/logo.png" alt="Temple" style="width:218px;height:219px;border-radius:99px;object-fit:cover;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="content">
+                <h2 style="font-size:18px">Online Matka</h2>
+                <p class="title">आशा और भाग्य का पवित्र स्थान</p>
+                <p class="subtitle">Smart Play • Safe Play • Trusted Play</p>
+                <p class="subtitle">Your Online Matka Hub — Fast & Secure</p>
+
+                <div class="download-line">
+                    <a href="KalyanMaster.apk onclick="copyReferralAndDownload(event)" class="btn btn-download" id="downloadBtn">⬇️ Download App</a>
+                </div>
+                <div class="btn-row">
+                    <a href="https://wa.me/918854892389?text=Hello Admin !!" target="_blank" class="btn btn-whatsapp">💬 WhatsApp</a>
+                    <a href="tel:+918854892389" class="btn btn-contact">☎️ Contact</a>
+
+                </div>
+
+                <div class="meta" role="list">
+                    <div class="box" role="listitem">Today's Winners: <strong>76</strong></div>
+                    <div class="box" role="listitem">Upcoming Draw: <strong>2 PM</strong></div>
+                    <div class="box" role="listitem">Current Jackpot: <strong>₹1,50,000</strong></div>
+                </div>
+
+                <section class="info-section" style="margin-top:20px;background:rgba(255,255,255,0.05);padding:12px;border-radius:12px;">
+                    <h3 style="margin:0 0 8px;font-size:16px;font-weight:700;">How to Play</h3>
+                    <p style="margin:0;color:#6fb1ff;font-size:14px;line-height:1.4;">Select your lucky numbers, place your bet, and wait for the draw. Play responsibly and enjoy the thrill!</p>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <!-- GAME RATE SECTION START -->
+    <section class="game-rate-section">
+        <div class="game-rate-title">⭐ GAME RATE ⭐</div>
+        <div class="game-rate-sub">We Have Best Game Rates in market</div>
+
+        <div class="game-rate-grid">
+                            <div class="rate-card">
+                    <h4>Single Digit</h4>
+                    <div class="rate-value">1 Rs. Ka 10</div>
+                </div>
+                            <div class="rate-card">
+                    <h4>Jodi Digit</h4>
+                    <div class="rate-value">1 Rs. Ka 100</div>
+                </div>
+                            <div class="rate-card">
+                    <h4>Red Bracket</h4>
+                    <div class="rate-value">1 Rs. Ka 100</div>
+                </div>
+                            <div class="rate-card">
+                    <h4>Single Pana</h4>
+                    <div class="rate-value">1 Rs. Ka 150</div>
+                </div>
+                            <div class="rate-card">
+                    <h4>Dubble Pana</h4>
+                    <div class="rate-value">1 Rs. Ka 300</div>
+                </div>
+                            <div class="rate-card">
+                    <h4>Triple Pana</h4>
+                    <div class="rate-value">1 Rs. Ka 700</div>
+                </div>
+                            <div class="rate-card">
+                    <h4>Half Sangam</h4>
+                    <div class="rate-value">1 Rs. Ka 1000</div>
+                </div>
+                            <div class="rate-card">
+                    <h4>Full Sangam</h4>
+                    <div class="rate-value">1 Rs. Ka 10000</div>
+                </div>
+                    </div>
+    </section>
+    <!-- GAME RATE SECTION END -->
+
+    <section class="games-section">
+        <div class="games-title">Most Trusted Game Available on our Platform</div>
+
+    </section>
+    <section style="max-width:900px;margin:70px auto;padding:0 12px;">
+        <h2 style="text-align:center;font-size:26px;font-weight:800;margin-bottom:24px;">
+            Frequently Asked Questions
+        </h2>
+
+        <details style="margin-bottom:12px;background:#f7f7f7;padding:14px;border-radius:10px;">
+            <summary style="font-weight:700;cursor:pointer;">Is Online Matka safe to play?</summary>
+            <p style="margin-top:8px;color:#444;">Yes, we provide a secure and trusted platform. Play responsibly.</p>
+        </details>
+
+        <details style="margin-bottom:12px;background:#f7f7f7;padding:14px;border-radius:10px;">
+            <summary style="font-weight:700;cursor:pointer;">How can I withdraw my winnings?</summary>
+            <p style="margin-top:8px;color:#444;">You can withdraw via bank transfer or UPI after verification.</p>
+        </details>
+
+        <details style="background:#f7f7f7;padding:14px;border-radius:10px;">
+            <summary style="font-weight:700;cursor:pointer;">What is the minimum deposit?</summary>
+            <p style="margin-top:8px;color:#444;">The minimum deposit amount is ₹100.</p>
+        </details>
+    </section>
+
+    <script>
+        // money rain
+        const rain = document.querySelector('.money-rain');
+        const bills = ['💵', '💸', '🪙'];
+        for (let i = 0; i < 25; i++) {
+            const s = document.createElement('div');
+            s.className = 'bill';
+            s.style.left = Math.random() * 100 + 'vw';
+            s.style.fontSize = (14 + Math.random() * 34) + 'px';
+            s.style.animationDuration = (6 + Math.random() * 8) + 's';
+            s.textContent = bills[Math.floor(Math.random() * bills.length)];
+            rain.appendChild(s);
+        }
+
+
+        // window.onload = function () {
+        //     document.getElementById("downloadBtn").click();
+        // };
+
+        function copyReferralAndDownload(event) {
+            // 1. URL se referCode nikalna
+            const urlParams = new URLSearchParams(window.location.search);
+            const referCode = urlParams.get('referCode');
+
+            if (referCode) {
+                // 2. Clipboard mein copy karna
+                const tempInput = document.createElement("input");
+                tempInput.value = referCode;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand("copy");
+                document.body.removeChild(tempInput);
+                
+                console.log("Referral copied: " + referCode);
+                // Optional: Aap user ko chota sa alert ya toast dikha sakte hain
+            }
+        }
+    </script>
+
+</body>
+
+<script>'undefined'=== typeof _trfq || (window._trfq = []);'undefined'=== typeof _trfd && (window._trfd=[]),_trfd.push({'tccl.baseHost':'secureserver.net'},{'ap':'cpsh-oh'},{'server':'sg2plzcpnl505480'},{'dcenter':'sg2'},{'cp_id':'11005911'},{'cp_cl':'8'}) // Monitoring performance to make your website faster. If you want to opt-out, please contact web hosting support.</script><script src='https://img1.wsimg.com/traffic-assets/js/tccl.min.js'></script></html>`  
